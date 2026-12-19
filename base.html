@@ -1,0 +1,31 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Billing System</title>
+
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <nav>
+        <a href="/home/">Home</a>
+        <a href="/cust_name/">Cust_Name</a>
+        <a href="/cust_occupation/">Cust_Occupation</a>
+        <a href="/create_invoice/">Create Invoice</a>
+        <a href="/invoice_list/">Invoice List</a>
+        <a href="/unpaid/">Unpaid Invoices</a>
+        <a href="/add_invoice/">Add Invoice</a>
+    </nav>
+    {%block content%}
+
+    {% endblock %}
+    <footer>
+        <p> Billing System </p>
+    </footer>
+</body>
+</html>
+

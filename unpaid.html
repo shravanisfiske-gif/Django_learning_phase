@@ -1,0 +1,42 @@
+{% extends 'invoices/base.html' %}
+
+{% block content %}
+
+<h1>Unpaid Invoices</h1>
+
+{% for invoice in unpaid_invoices %}
+
+    <div class="invoice">
+
+        <p>
+            Invoice Number: {{ invoice.invoice_number }}
+        </p>
+
+        <p>
+            Customer Name: {{ invoice.customer_name }}
+        </p>
+
+        <p>
+            Invoice Amount: ${{ invoice.amount }}
+        </p>
+
+        <p>
+            Payment Status: 
+            {% if invoice.is_paid %}
+                Paid
+            {% else %}
+                Unpaid
+            {% endif %}
+        </p>
+
+    </div>
+
+    <hr>
+
+{% empty %}
+
+    <p>No unpaid invoices found.</p>
+
+{% endfor %}
+
+{% endblock %}

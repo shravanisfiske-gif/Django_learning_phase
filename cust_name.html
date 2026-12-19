@@ -1,0 +1,12 @@
+{% extends "invoices/base.html" %}
+{% load static %}
+{% block content %}
+    <title>Customer Names</title>
+    <link rel="stylesheet" href="{% static 'custN.css' %}">
+</head>
+<body>
+    <p>Customer Name: {{ customer_Name }}</p>
+    <p>Total invoices amount: {{ total_invoices}}</p>
+</body>
+</html>
+{% endblock %}

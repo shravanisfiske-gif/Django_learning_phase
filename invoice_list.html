@@ -1,0 +1,55 @@
+{% extends 'invoices/base.html' %}
+
+{% block content %}
+
+<div class="invoice-list-page">
+
+    <h1>Invoice List</h1>
+
+    <table class="invoice-table">
+
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Customer</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for invoice in invoices %}
+
+            <tr>
+                <td>{{ invoice.invoice_number }}</td>
+
+                <td>{{ invoice.customer_name }}</td>
+
+                <td>${{ invoice.amount }}</td>
+
+                <td>
+                    {% if invoice.is_paid %}
+                        <span class="status paid">Paid</span>
+                    {% else %}
+                        <span class="status unpaid">Unpaid</span>
+                    {% endif %}
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="4">No invoices found.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+</div>
+
+{% endblock %}
